@@ -1,4 +1,5 @@
 import click
+import os
 
 @click.command()
 @click.option('-a', '--add', 'add_', type=str, multiple=True, help="Add a new task.")
@@ -8,10 +9,14 @@ import click
 
 def main(add_, change_, delete_, list_):
 
+    dir = os.path.dirname(__file__)
+    fileloc = os.path.join(dir, "taskList.txt")
+    print(fileloc)
+
     #read data from file
     taskList = []
     try:
-        infile = open("/home/francisco/programming/todo/taskList.txt", "r")
+        infile = open(fileloc, "r")
         line = infile.readline()
         while line:
             taskList.append( line.rstrip("\n") )
@@ -47,7 +52,7 @@ def main(add_, change_, delete_, list_):
 
 
     #write data to file
-    outfile = open("/home/francisco/programming/todo/taskList.txt", "w")
+    outfile = open(fileloc, "w")
     for task in taskList:
         task = "".join(task)
         outfile.write(task + "\n")
