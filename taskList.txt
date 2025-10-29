@@ -1,4 +1,5 @@
-pirate enough music
-write an updated cv
-clean up todo code
 Write first blogpost
+find internship
+make todo executable with bash instead of cli
+python script to add small goku and red circle to image
+fix proton vpn issue

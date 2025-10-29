@@ -1,5 +1,5 @@
 # todo
-Minimalist to-do list CLI for personal use written in python.
+Minimalist to-do list CLI for personal use written in python using click.
 
 This is just a quick personal project, never intended to be used by anyone else.
 In case you want to try it though, here are some instructions:
@@ -7,6 +7,8 @@ In case you want to try it though, here are some instructions:
 (This is what I did on my own computer, haven't tested it on another machine yet, so no guarantees it will work...)
 
 Use `pip install --editable .` in the cloned repo to install the CLI.
+
+`todo --help` will list all possible options.
 
 `todo` and `todo -l` both list your current tasks.
 
