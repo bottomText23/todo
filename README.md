@@ -10,7 +10,7 @@ In case you want to try it though, here are some instructions:
 ```sh
 python3 todo.py
 ```
-It should output an error message and create a new taskList.txt file.
+It should output an error message and create a new `taskList.txt` file.
 
 You can run the script as is to list your current tasks.
 The script also takes additional arguments to know what to do. Here are some examples:
@@ -35,3 +35,5 @@ Displaying help message
 ```sh
 python3 todo.py h
 ```
+
+I highly recommend giving the script an alias in your `.bashrc` so you don't have to write out the entire path each time you want to run it.
