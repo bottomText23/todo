@@ -1,4 +1,0 @@
-Write first blogpost
-find internship
-make todo executable with bash instead of cli
-python script to add small goku and red circle to image
