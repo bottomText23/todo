@@ -1,19 +1,37 @@
 # todo
-Minimalist to-do list CLI for personal use written in python using click.
+Minimalist to-do list CLI for personal use written in python.
 
 This is just a quick personal project, never intended to be used by anyone else.
 In case you want to try it though, here are some instructions:
 
-(This is what I did on my own computer, haven't tested it on another machine yet, so no guarantees it will work...)
+## Usage
+1. cd into the cloned repo
+2. Run the script
+```sh
+python3 todo.py
+```
+It should output an error message and create a new taskList.txt file.
 
-Use `pip install --editable .` in the cloned repo to install the CLI.
+You can run the script as is to list your current tasks.
+The script also takes additional arguments to know what to do. Here are some examples:
 
-`todo --help` will list all possible options.
-
-`todo` and `todo -l` both list your current tasks.
-
-`todo -a "task"` to add a task. (ex.: `todo -a "do the dishes"`)
-
-`todo -d <task index>` to delete a task. (ex.: `todo -d 2`)
-
-`todo -c <task index> "task"` to change a task. (ex.: `todo -c 2 "stop doing the dishes"`)
+Adding a new task
+```sh
+python3 todo.py a "do the dishes"
+```
+Changing description of task 3
+```sh
+python3 todo.py c 3 "stop doing the dishes"
+```
+Deleting task 3
+```sh
+python3 todo.py d 3
+```
+Listing current tasks
+```sh
+python3 todo.py l
+```
+Displaying help message
+```sh
+python3 todo.py h
+```

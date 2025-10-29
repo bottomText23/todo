@@ -2,25 +2,29 @@ import os
 from sys import argv
 
 
-#adding a task:
+#adding a task
 def add_(task,taskList):
     taskList.append(task)
-    print("Added task '" + task + "'.")
+    print(f"Added task '{task}'.")
    
 #changing a task
 def change_(index, new, taskList):
-    index = int(index)
-    old = taskList[index]
-    taskList[index] = new
-    print("Task '" + old + "' changed to '" + new + "'.")
+    try:
+        index = int(index)
+        old = taskList[index]
+        taskList[index] = new
+        print(f"Task '{old}' changed to '{new}'.")
+    except (IndexError, ValueError): print(f"Error: Invalid index '{index}'.")
 
 #deleting a task
 def delete_(index, taskList):
-    index = int(index)
-    if len(taskList) >= index + 1: #check if index is valid
-        print("Task '" + taskList[index] + "' was deleted.")
-        del taskList[index]
-    else: print("There is no task with the index '" + str(index) + "'.")
+    try:
+        index = int(index)
+        if len(taskList) >= index + 1: #check if index is within bounds
+            print(f"Task '{taskList[index]}' was deleted.")
+            del taskList[index]
+        else: print(f"Error: There is no task with the index '{str(index)}'.")
+    except ValueError: print(f"Error: Invalid index '{index}'.")
 
 #listing all the tasks
 def list_(taskList):
@@ -28,23 +32,31 @@ def list_(taskList):
         print(str(i) + " - " + task)
 
 def help_():
-    return
+    print("Available options:")
+    print(" a [description] - Add a new task")
+    print(" c [index] [description] - Change task at index")
+    print(" d [index] - Delete task at index")
+    print(" l - List all tasks")
+    print(" h - Show this help")
 
 
 def options(option, taskList):
     match option:
-        case "a":
-            add_(argv[2], taskList)
-        case "c":
-            change_(argv[2], argv[3], taskList)
-        case "d":
-            delete_(argv[2], taskList)
+        case "a": #takes task description as second argument
+            if len(argv) >= 3: add_(argv[2], taskList)
+            else: print(f"Error: Missing task description.")
+        case "c": #takes task index and task description as second and third argument
+            if len(argv) >= 4: change_(argv[2], argv[3], taskList)
+            else: print(f"Error: Missing index or new task description.")
+        case "d": #takes task index as second argument
+            if len(argv) >= 3: delete_(argv[2], taskList)
+            else: print(f"Error: Missing index.")
         case "l":
             list_(taskList)
         case "h":
             help_()
         case _:
-            print("Invalid option, try 'h' to see available options.")
+            print("Error: Invalid option, try 'h' to see available options.")
 
 
 def main():
@@ -62,12 +74,14 @@ def main():
             line = infile.readline()
         infile.close()
 
-    #message in case of error
+    #message in case taskList.txt doesn't exist
     except FileNotFoundError:
-        print("'taskList.txt' could not be located. A new file with this name will be created.")
+        print("Error: 'taskList.txt' could not be located. A new file with this name will be created.")
     
     #options when running
-    options(argv[1], taskList)
+    if len(argv) > 1:
+        options(argv[1], taskList)
+    else: list_(taskList) #default to listing tasks
 
     #write data to file
     outfile = open(fileloc, "w")
