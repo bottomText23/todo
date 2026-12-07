@@ -35,5 +35,3 @@ Displaying help message
 ```sh
 python3 todo.py h
 ```
-
-I highly recommend giving the script an alias in your `.bashrc` so you don't have to write out the entire path each time you want to run it.

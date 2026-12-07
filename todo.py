@@ -23,7 +23,7 @@ def delete_(index, taskList):
            task = taskList.pop()
            print(f"Task '{task}' was deleted")
         elif len(taskList) >= int(index) + 1: #check if index is within bounds
-            task = taskList.pop(index)
+            task = taskList.pop(int(index))
             print(f"Task '{task}' was deleted")
         else: print(f"Error: There is no task with the index '{index}'")
     except ValueError: print(f"Error: Invalid index '{index}'")
