@@ -38,7 +38,7 @@ def help_():
     print(" a [description] - Add a new task")
     print(" c [index] [description] - Change task at index")
     print(" d [index] - Delete task at index")
-    print(" d l - delete last task")
+    print(" d l - Delete last task")
     print(" l - List all tasks")
     print(" h - Show this help")
 
